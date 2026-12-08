@@ -138,7 +138,7 @@ The ablation files:
 | [`pr_ablation.csv`](results/ablations/pr_ablation.csv) | Planned prediction rate PR ∈ {0, 0.25, 0.5, 0.75}. |
 | [`realised_pr.csv`](results/ablations/realised_pr.csv), [`realised_vs_planned_pr.pdf`](results/ablations/realised_vs_planned_pr.pdf) | Realised against planned prediction rate. |
 | [`k_ablation.csv`](results/ablations/k_ablation.csv) | Number of neighbours k ∈ {1, 3, 5}. |
-| [`../tables/dpc/`](results/tables/dpc/) | DPC's privacy budget ε ∈ {0.1, 1, 5, 10, ∞}, per classifier: [`dpc_table_RF.csv`](results/tables/dpc/dpc_table_RF.csv), [`dpc_table_NN.csv`](results/tables/dpc/dpc_table_NN.csv), [`dpc_table_XGBoost.csv`](results/tables/dpc/dpc_table_XGBoost.csv), with trend plots `dpc_trend_<dataset>`. |
+| DPC ε ablation ([`results/tables/dpc/`](results/tables/dpc/)) | DPC's privacy budget ε ∈ {0.1, 1, 5, 10, ∞}, per classifier: [`dpc_table_RF.csv`](results/tables/dpc/dpc_table_RF.csv), [`dpc_table_NN.csv`](results/tables/dpc/dpc_table_NN.csv), [`dpc_table_XGBoost.csv`](results/tables/dpc/dpc_table_XGBoost.csv), with trend plots `dpc_trend_<dataset>`. |
 | [`all_configurations/`](results/ablations/all_configurations/) | Every NICE and DP-NICE configuration per dataset × classifier (each s, r, manager, PR and k), mean ± std over seeds. DPC is in [`results/tables/dpc/`](results/tables/dpc/). |
 
 ## Third-party code
