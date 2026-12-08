@@ -1,0 +1,4 @@
+radius,median_pred_share,min_pred_share,median_stale_share,runs,reaches_PR
+0.02,0.0134,0.0,0.4866,60,False
+0.05,0.5252,0.0,0.0144,60,True
+0.1,0.8718,0.0004,0.0,60,True

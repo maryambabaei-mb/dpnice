@@ -1,0 +1,32 @@
+# Runtime dependencies as ranges.
+#
+# The ranges are measured, not inherited. The whole pipeline -- training,
+# NICE, DP-NICE, counterfactual generation -- was verified on both ends:
+#   numpy 1.26.4 / pandas 1.5.3 / scikit-learn 1.3.2 / scipy 1.17.1
+#   numpy 2.4.6  / pandas 3.0.5 / scikit-learn 1.9.0 / scipy 1.17.1
+#
+# Notes on the one real lower bound:
+#   scikit-learn >= 1.2   models.py uses OneHotEncoder(sparse_output=...),
+#                         which replaced the old `sparse=` keyword in 1.2
+#
+# NICE's own setup.py declares numpy<2 and pandas<2, but `nice/` and `dpnice/`
+# import neither pandas nor any numpy API removed in 2.0 -- those bounds are
+# upstream's declaration, not a constraint on this code. `nice.utils.preprocessing`
+# does call the removed OneHotEncoder(sparse=...), but nothing here imports it.
+
+numpy>=1.24
+pandas>=1.5
+scikit-learn>=1.2
+scipy>=1.10
+joblib>=1.2
+
+# Only needed for --model XGBoost / --model LGBM, and both are imported
+# lazily -- delete either line if you
+# are running the other models only.
+xgboost
+lightgbm
+
+# Only needed for the ensemble MIA (run_ensemble_mia.py / scripts/v2_ensemble.sh):
+# the Synth-MIA attackers (https://github.com/joshward96/Synth-MIA), installed separately.
+torch
+tqdm
